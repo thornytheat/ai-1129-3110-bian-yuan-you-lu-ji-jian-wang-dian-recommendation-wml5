@@ -12,6 +12,7 @@
 | M4 | acceptance_window | 业务硬约束与裁决理由 | `src/parcelpath/acceptance_window/rules.py` | `tests/test_acceptance_window.py` |
 | M5 | dispatch_value | 业务价值重排和结果摘要 | `src/parcelpath/dispatch_value/scoring.py` | `tests/test_dispatch_value.py` |
 | M6 | waybill_review | 批内守恒、基线对比与结果复核 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py` |
+| M7 | handoff_review | 试跑接班裁定、补评名额规划与只追加评注台账 | `src/parcelpath/handoff_review/ranking.py` | `tests/test_handoff_review.py`、`tests/test_handoff_api.py`、`tests/test_review_journal.py` |
 
 ## 风险与验证
 
@@ -24,3 +25,7 @@
 | TRAP-50 | 把关键词与业务原始得分直接相加 | `src/parcelpath/route_neighbors/matching.py` | `tests/test_route_neighbors.py::test_rank_fusion_is_scale_invariant` |
 | TRAP-43 | 无正例单据评估除零 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py::test_empty_truth_kept_as_separate_slice` |
 | TRAP-53 | 回放顺序改变单据得分 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py::test_batch_does_not_change_short_request` |
+| TRAP-61 | 晚到补评覆盖已签发结论 | `src/parcelpath/handoff_review/contracts.py`、`journal.py` | `tests/test_review_journal.py::test_journal_rejects_late_overwrite` |
+| TRAP-62 | 缺标网点被当作零分抹平分差 | `src/parcelpath/handoff_review/ranking.py` | `tests/test_handoff_review.py::test_missing_labels_keep_score_gap_as_interval` |
+| TRAP-63 | 偏远邮路排序退化仍强行接班 | `src/parcelpath/handoff_review/ranking.py` | `tests/test_handoff_review.py::test_remote_unjudged_risk_blocks_handoff_even_when_known_labels_win` |
+| TRAP-64 | 补评名额不查高位、看不到总体输赢 | `src/parcelpath/handoff_review/ranking.py` | `tests/test_handoff_review.py::test_supplement_quota_prefers_high_positions_and_flags_blockers` |

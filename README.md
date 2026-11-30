@@ -20,11 +20,21 @@ docker compose exec -T app python -m parcelpath.cli search exception
 docker compose exec -T app python -m parcelpath.cli evaluate --cutoff 5
 ```
 
+试跑排序能否接班，以及有限补评名额先发给哪些网点：
+
+```sh
+# 查看接班裁定与本批补评规划（台账默认落在 workbench/review_<单据>.jsonl）
+docker compose exec -T app python -m parcelpath.cli handoff primary --quota 2
+# 提交一批补评（{"batch_id":"b1","ratings":{"W-13":2}}）后重新裁定
+docker compose exec -T app python -m parcelpath.cli supplement secondary 补评.json
+```
+
 ## 输入和复核
 
 - 使用 `GET /api/v1/cases` 获取完整查询样例。将 `request` 对象发送到搜索接口，可修改业务条件进行复盘。
 - 若需使用新台账，将文件挂载到容器并执行 `python -m parcelpath.cli inspect 请求.json --ledger 台账.json`。
 - `results` 是放行且位于截位内的候选。`alternatives` 保留同一排序中的截位外项。`rejections` 带裁决理由和证据。
+- 接班复盘：`GET /api/v1/cases/{key}/handoff` 返回试跑版与基线版排序、三态裁定（试跑接班/维持现网/暂缓接班）和补评名额规划；`POST /api/v1/cases/{key}/supplement` 追加一批补评并重新裁定。已签发网点的重复补评返回 409，原结论不被覆盖。
 - [字段及计算](docs/SPEC.md) · [模块与边界测试](docs/DEPTH.md)
 
 | 业务模块 | 查询入口 |

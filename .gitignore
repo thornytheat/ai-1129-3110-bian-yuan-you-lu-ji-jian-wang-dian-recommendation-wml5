@@ -27,6 +27,7 @@ out/
 .parcel-cache/
 coverage/
 venv/
+workbench/
 target/
 *.o
 *.obj
